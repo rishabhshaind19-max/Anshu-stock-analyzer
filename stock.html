@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshu's Stock Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .input-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            background: #222;
+            color: white;
+            border: 2px solid #444;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: #00ff88;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00dd77;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .result h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .shaista {
+            background: #00ff88;
+            color: #1a1a2e;
+        }
+
+        .mehnga {
+            background: #ff4757;
+            color: white;
+        }
+
+        .fair {
+            background: #ffa502;
+            color: #1a1a2e;
+        }
+
+        .disclaimer {
+            text-align: center;
+            color: #666;
+            margin-top: 30px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Anshu's Stock Analyzer</h1>
+        <p class="subtitle">Check if stock is MEHNGA or SASTA</p>
+
+        <div class="input-section">
+            <label>📊 Stock Name</label>
+            <input type="text" id="stockName" placeholder="e.g., RELIANCE">
+
+            <div class="row">
+                <div>
+                    <label>📈 Stock P/E</label>
+                    <input type="number" id="stockPE" placeholder="Stock P/E">
+                </div>
+                <div>
+                    <label>📊 Industry P/E</label>
+                    <input type="number" id="industryPE" value="20">
+                </div>
+            </div>
+
+            <label>💰 Current Price (₹)</label>
+            <input type="number" id="stockPrice" placeholder="Price">
+
+            <button onclick="analyzeStock()">🔍 Analyze Stock</button>
+        </div>
+
+        <div id="result" class="result">
+            <h2 id="resultTitle"></h2>
+            <p id="resultDesc"></p>
+        </div>
+
+        <p class="disclaimer">⚠️ For educational purpose only!</p>
+    </div>
+
+    <script>
+        function analyzeStock() {
+            let stockName = document.getElementById('stockName').value;
+            let stockPE = parseFloat(document.getElementById('stockPE').value);
+            let industryPE = parseFloat(document.getElementById('industryPE').value);
+            let stockPrice = document.getElementById('stockPrice').value;
+
+            if (!stockName || !stockPE || !industryPE || !stockPrice) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let resultDiv = document.getElementById('result');
+            let title = document.getElementById('resultTitle');
+            let desc = document.getElementById('resultDesc');
+
+            if (stockPE < industryPE) {
+                let diff = ((industryPE - stockPE) / industryPE * 100).toFixed(1);
+                resultDiv.className = "result shaista";
+                title.innerHTML = "✅ SASTA!";
+                desc.innerHTML = stockName + " is " + diff + "% cheaper than industry average.<br>Price: ₹" + stockPrice + " | P/E: " + stockPE;
+            } 
+            else if (stockPE > industryPE * 1.5) {
+                let diff = ((stockPE - industryPE) / industryPE * 100).toFixed(1);
+                resultDiv.className = "result mehnga";
+                title.innerHTML = "❌ MEHNGA!";
+                desc.innerHTML = stockName + " is " + diff + "% expensive than industry.<br>Price: ₹" + stockPrice + " | P/E: " + stockPE;
+            } 
+            else {
+                resultDiv.className = "result fair";
+                title.innerHTML = "⚠️ Fair Value";
+                desc.innerHTML = stockName + " is fairly valued.<br>Price: ₹" + stockPrice + " | P/E: " + stockPE;
+            }
+
+            resultDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>
